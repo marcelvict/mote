@@ -1,5 +1,6 @@
 ---
 name: mote
+version: 1.0.0
 description: Read, write, and manage Mote notes. Use when the user mentions "mote" — e.g. "add to mote", "write to mote", "put this in mote", "save to mote", "mote note", "read my mote", "create a mote note".
 ---
 
