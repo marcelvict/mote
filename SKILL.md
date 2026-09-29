@@ -12,7 +12,7 @@ Mote is a floating markdown editor for macOS. Notes are plain markdown files on 
 
 - **Notes directory:** `~/.mote/notes/`
 - **State file:** `~/.mote/state.json`
-- **Metadata:** `~/.mote/metadata.json` (DO NOT modify — Mote manages this)
+- **Mote's own data:** `~/Library/Application Support/Mote/` (note ids, pins, locks, chats, search) — Mote manages it; never edit it
 
 ## Finding the Active Note
 
@@ -33,7 +33,7 @@ Read the note, append your content, write the full file back.
 1. Read `~/.mote/state.json` to get `notesDirectory`
 2. Create a file named `YYYY-MM-DD-<slug>.md` where slug is a lowercase, hyphenated summary (max 40 chars)
 3. Write the markdown content to that file
-4. Do NOT modify `metadata.json` — Mote will discover the note when the user opens the note switcher (Cmd+O)
+4. Mote picks up the new note on its own — no other file needs touching
 5. Tell the user: "I created a new note. Open the note switcher (Cmd+O) to see it."
 
 ### List all notes
@@ -48,7 +48,7 @@ The file opens in the editor with auto-save. The user can press Esc to close it 
 
 ## Important
 
-- **Never modify `~/.mote/metadata.json`** — Mote overwrites it from memory on every save. Your changes will be lost.
+- **Never edit Mote's internal files** in `~/Library/Application Support/Mote/` — Mote manages them and your changes would be lost or break its bookkeeping.
 - **Mote auto-saves 1 second after typing stops.** If you read a note right after the user typed something, you might get slightly stale content.
 - **If the user is actively typing in the note, avoid writing to it.** Mote will skip your update to protect the user's work, and its next auto-save will overwrite your file. After the user stops typing, wait at least 2 seconds before writing to the active note. Prefer creating a new note or confirming with the user first.
 - **Live reload only works for local notes** in `~/.mote/notes/`. If the state file shows a vault note path (outside that directory), writing to it will update the file but Mote won't auto-refresh the editor.
